@@ -372,7 +372,7 @@ def test_krios_bruno_keeps_healing_the_boss_while_decoy_is_active():
     game.krios_brunos = [bruno]
     hp = game.boss_hp
     game._update_krios_brunos(.1, {})
-    assert game.boss_hp == hp + game.settings.laser_damage
+    assert game.boss_hp == hp + max(1, round(game.settings.laser_damage * 2))
     assert bruno.aim == (game.man_x + g.KRIOS_W / 2, game.man_y + g.KRIOS_H / 2)
     assert p.hp == p.max_hp
 
